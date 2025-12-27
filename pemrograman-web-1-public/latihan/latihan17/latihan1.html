@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Penjualan Harga Barang</title>
+
+    <style>
+        body {
+            background-color: #000000; /* hitam */
+            color: #ffffff;            /* putih */
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        h1 {
+            color: #9b59b6; /* ungu */
+            text-align: center;
+        }
+
+        .box {
+            border: 1px solid #444;
+            padding: 15px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        .footer {
+            color: #bb86fc;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<script type="text/javascript">
+    var myName = prompt("Masukkan nama Anda", "Budi");
+    var nb = prompt("Masukkan nama barang", "");
+    var hs = prompt("Masukkan harga satuan", "");
+    var jb = prompt("Masukkan jumlah barang", "");
+
+    hs = parseFloat(hs);
+    jb = parseInt(jb);
+
+    var hb = hs * jb;
+    var disc = 0;
+
+    if (hb > 500000) {
+        disc = 0.05 * hb;
+    } else if (hb > 300000) {
+        disc = 0.02 * hb;
+    } else {
+        disc = 0.005 * hb;
+    }
+
+    var hbb = hb - disc;
+
+    document.writeln("<h1>Penjualan Harga Barang</h1>");
+    document.writeln("<div class='box'>");
+    document.writeln("Nama Barang        : " + nb + "<br>");
+    document.writeln("Harga Satuan       : Rp " + hs + "<br>");
+    document.writeln("Jumlah Barang      : " + jb + "<br>");
+    document.writeln("Total Harga        : Rp " + hb + "<br>");
+    document.writeln("Diskon             : Rp " + disc + "<br>");
+    document.writeln("Harga Bersih       : Rp " + hbb + "<br>");
+    document.writeln("</div>");
+    document.writeln("<div class='footer'>Created by " + myName + "</div>");
+</script>
+
+</body>
+</html>

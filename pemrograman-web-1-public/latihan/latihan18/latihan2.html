@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Latihan Dengan Objek Radio</title>
+
+    <style>
+        body {
+            background-color: #000000; /* hitam */
+            color: #ffffff;            /* putih */
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            color: #9b59b6; /* ungu */
+            text-align: center;
+        }
+
+        form {
+            text-align: center;
+        }
+
+        hr {
+            border: 1px solid #444;
+        }
+
+        input[type="radio"] {
+            margin: 0 5px;
+        }
+
+        input[type="button"],
+        input[type="reset"] {
+            background-color: #9b59b6;
+            color: #ffffff;
+            border: none;
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        input[type="button"]:hover,
+        input[type="reset"]:hover {
+            background-color: #b276d2;
+        }
+    </style>
+
+    <script>
+        function radio_box(form) {
+            var ket = "";
+
+            if (form.jk.value === "wanita") {
+                ket = "Wanita";
+            } else if (form.jk.value === "pria") {
+                ket = "Pria";
+            } else {
+                ket = "Belum memilih";
+            }
+
+            alert("Anda adalah seorang " + ket);
+        }
+    </script>
+</head>
+
+<body>
+
+<form>
+    <h1>Memasukkan Data Dengan Objek Radio</h1>
+
+    <hr>
+
+    <p>
+        <input type="radio" name="jk" value="wanita"> Wanita
+        <input type="radio" name="jk" value="pria"> Pria
+    </p>
+
+    <hr>
+
+    <p>
+        <input type="button" value="CONFIRM" onclick="radio_box(this.form)">
+        <input type="reset" value="RESET">
+    </p>
+</form>
+
+</body>
+</html>

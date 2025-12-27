@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Division Davin</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        div.header{
+            border: 1px solid black;
+            height: 80px;
+            text-align: center;
+            font-size: 28px;
+            line-height: 80px;
+        }
+
+        .main{
+            display: flex;
+            border-left: 1px solid rgb(255, 0, 0);
+            border-right: 1px solid rgb(21, 5, 250);
+            border-bottom: 1px solid rgb(212, 0, 255);
+            height: 350px;
+        }
+
+        .sidebar{
+            width: 20%;
+            border-right: 1px solid rgb(0, 255, 191);
+            text-align: center;
+            font-size: 25px;
+            line-height: 350px;
+        }
+
+        .content-area{
+            width: 80%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top{
+            border-bottom: 1px solid rgb(234, 0, 255);
+            height: 80px;
+            text-align: center;
+            font-size: 25px;
+            line-height: 80px;
+        }
+
+        .middle{
+            display: flex;
+            flex: 1;
+        }
+
+        .content{
+            width: 70%;
+            border-right: 1px solid rgb(255, 0, 191);
+            text-align: center;
+            font-size: 25px;
+            line-height: 270px;
+        }
+
+        .right{
+            width: 30%;
+            text-align: center;
+            font-size: 25px;
+            line-height: 270px;
+        }
+
+        .footer{
+            border: 1px solid rgb(255, 0, 140);
+            height: 70px;
+            text-align: center;
+            font-size: 28px;
+            line-height: 70px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="header">Header</div>
+
+    <div class="main">
+        <div class="sidebar">Sidebar</div>
+        
+        <div class="content-area">
+            <div class="top">Top</div>
+
+            <div class="middle">
+                <div class="content">Content</div>
+                <div class="right">Right</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">Footer</div>
+
+</body>
+</html>

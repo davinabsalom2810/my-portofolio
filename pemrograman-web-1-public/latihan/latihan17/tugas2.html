@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas - 2</title>
+
+    <style>
+        body {
+            background-color: #000000; /* hitam */
+            color: #ffffff;            /* putih */
+            font-family: Consolas, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1, h2 {
+            color: #9b59b6; /* ungu */
+        }
+
+        pre {
+            color: #ffffff;
+            font-size: 14pt;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Tugas Pola Bintang</h1>
+    <div id="output"></div>
+</div>
+
+<script>
+    let output = "";
+
+    // Segitiga Sama Kaki
+    var tinggi = parseInt(prompt("Masukkan tinggi segitiga:", ""));
+
+    output += "<h2>Segitiga Sama Kaki</h2><pre>";
+
+    for (var i = 1; i <= tinggi; i++) {
+        var spasi = " ".repeat(tinggi - i);
+        var bintang = "*".repeat(2 * i - 1);
+        output += spasi + bintang + "\n";
+    }
+
+    output += "</pre>";
+
+    // Belah Ketupat
+    var n = parseInt(prompt("Masukkan tinggi Belah Ketupat (harus ganjil):", ""));
+
+    if (n % 2 === 0) {
+        output += "<p>Tinggi belah ketupat harus bilangan ganjil!</p>";
+    } else {
+        output += "<h2>Belah Ketupat</h2><pre>";
+
+        // Bagian atas
+        for (var i = 1; i <= n; i += 2) {
+            var spasi = " ".repeat((n - i) / 2);
+            var bintang = "*".repeat(i);
+            output += spasi + bintang + "\n";
+        }
+
+        // Bagian bawah
+        for (var i = n - 2; i >= 1; i -= 2) {
+            var spasi = " ".repeat((n - i) / 2);
+            var bintang = "*".repeat(i);
+            output += spasi + bintang + "\n";
+        }
+
+        output += "</pre>";
+    }
+
+    document.getElementById("output").innerHTML = output;
+</script>
+
+</body>
+</html>

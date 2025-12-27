@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Penggunaan Confirm Box</title>
+</head>
+<body>
+
+<h2>Contoh Penggunaan Confirm Box</h2>
+<p id="hasil"></p>
+
+<script type="text/javascript">
+    var hasil = document.getElementById("hasil");
+
+    if (confirm("Lagi oke gak nih? 😄")) {
+        hasil.innerHTML = "Sip 👍 kita gas lanjut!";
+    } else {
+        hasil.innerHTML = "Santai dulu 😌 kita cari jalan lain ya";
+    }
+</script>
+
+</body>
+</html>

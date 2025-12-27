@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Latihan Form JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        fieldset {
+            margin-bottom: 20px;
+            padding: 15px;
+        }
+        legend {
+            font-weight: bold;
+        }
+        label {
+            display: inline-block;
+            width: 140px;
+            margin-bottom: 5px;
+        }
+    </style>
+
+    <script>
+        // a. INPUT TYPE TEXT
+        function tampilText() {
+            const nama   = document.getElementById("txtNama").value;
+            const alamat = document.getElementById("txtAlamat").value;
+
+            document.getElementById("outputText").innerHTML = `
+                <strong>🎬 Data Karakter</strong><br>
+                Nama Panggilan : ${nama || "Anonim"}<br>
+                Basecamp       : ${alamat || "Belum diisi"}
+            `;
+        }
+
+        // b. INPUT TYPE RADIO
+        function tampilRadio() {
+            const radios = document.getElementsByName("jk");
+            let gender = "Belum milih";
+
+            for (let i = 0; i < radios.length; i++) {
+                if (radios[i].checked) {
+                    gender = radios[i].value;
+                    break;
+                }
+            }
+
+            document.getElementById("outputRadio").innerHTML =
+                `<strong>🧍 Identitas Player</strong><br>
+                 Tipe Karakter : ${gender}`;
+        }
+
+        // c. INPUT TYPE SELECT
+        function tampilSelect() {
+            const genre = document.getElementById("selJurusan").value;
+
+            document.getElementById("outputSelect").innerHTML =
+                `<strong>🎮 Mode Favorit</strong><br>
+                 Pilihan Kamu : ${genre || "Belum pilih mode"}`;
+        }
+
+        // d. INPUT TYPE CHECKBOX
+        function tampilCheckbox() {
+            const cek = document.getElementsByName("hobi");
+            const aktivitas = [];
+
+            for (let i = 0; i < cek.length; i++) {
+                if (cek[i].checked) {
+                    aktivitas.push(cek[i].value);
+                }
+            }
+
+            document.getElementById("outputCheckbox").innerHTML =
+                `<strong>🔥 Aktivitas Santai</strong><br>
+                 Kesukaan : ${aktivitas.length ? aktivitas.join(", ") : "Masih mikir"}`
+        }
+
+        // e. VALIDASI FORM
+        function validasiForm() {
+            const nama = document.getElementById("txtNamaValidasi").value;
+            const usia = document.getElementById("txtUsia").value;
+
+            if (nama === "" || usia === "") {
+                alert("⚠️ Woy, isi dulu dong datanya!");
+                return;
+            }
+
+            if (isNaN(usia)) {
+                alert("😅 Umur pake angka ya, bukan huruf!");
+                return;
+            }
+
+            document.getElementById("outputValidasi").innerHTML = `
+                <strong>✅ Data Aman</strong><br>
+                Nama Player : ${nama}<br>
+                Level Umur  : ${usia} tahun
+            `;
+        }
+
+        // f. EVENT onclick
+        function tampilTanggal() {
+            document.getElementById("demoTanggal").innerHTML =
+                "⏰ Waktu sekarang: " + new Date();
+        }
+    </script>
+</head>
+
+<body>
+
+<h1>Latihan Form JavaScript</h1>
+
+<!-- a. Input type text -->
+<fieldset>
+    <legend>a. Isi Identitas</legend>
+    <label>Nama Panggilan:</label>
+    <input type="text" id="txtNama"><br>
+    <label>Basecamp:</label>
+    <input type="text" id="txtAlamat"><br><br>
+    <button onclick="tampilText()">Gaskeun</button>
+    <div id="outputText"></div>
+</fieldset>
+
+<!-- b. Input type radio -->
+<fieldset>
+    <legend>b. Pilih Karakter</legend>
+    <input type="radio" name="jk" value="Cowok"> Cowok
+    <input type="radio" name="jk" value="Cewek"> Cewek
+    <br><br>
+    <button onclick="tampilRadio()">Tampilkan</button>
+    <div id="outputRadio"></div>
+</fieldset>
+
+<!-- c. Input type select -->
+<fieldset>
+    <legend>c. Mode Favorit</legend>
+    <select id="selJurusan">
+        <option value="">-- Pilih Mode --</option>
+        <option value="Kartun Santai 📺">Kartun Santai 📺</option>
+        <option value="Film Horor 👻">Film Horor 👻</option>
+        <option value="Main Game 🎮">Main Game 🎮</option>
+    </select>
+    <br><br>
+    <button onclick="tampilSelect()">Gas</button>
+    <div id="outputSelect"></div>
+</fieldset>
+
+<!-- d. Input type checkbox -->
+<fieldset>
+    <legend>d. Aktivitas Favorit</legend>
+    <input type="checkbox" name="hobi" value="Nonton Kartun 📺"> Nonton Kartun
+    <input type="checkbox" name="hobi" value="Film Horor 👻"> Film Horor
+    <input type="checkbox" name="hobi" value="Main Game 🎮"> Main Game
+    <br><br>
+    <button onclick="tampilCheckbox()">Cek</button>
+    <div id="outputCheckbox"></div>
+</fieldset>
+
+<!-- e. Validasi -->
+<fieldset>
+    <legend>e. Validasi Player</legend>
+    <label>Nama:</label>
+    <input type="text" id="txtNamaValidasi"><br>
+    <label>Umur:</label>
+    <input type="text" id="txtUsia"><br><br>
+    <button onclick="validasiForm()">Validasi</button>
+    <div id="outputValidasi"></div>
+</fieldset>
+
+<!-- f. Event -->
+<fieldset>
+    <legend>f. Waktu Real-Time</legend>
+    <button onclick="tampilTanggal()">Cek Waktu</button>
+    <p id="demoTanggal"></p>
+</fieldset>
+
+</body>
+</html>

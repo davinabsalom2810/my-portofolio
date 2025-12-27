@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Davin Absalom Eka Putra</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .header {
+            padding: 30px;
+            text-align: center;
+            background-color: #111111;
+        }
+
+        .header h1 {
+            color: #9b59b6; /* ungu */
+            margin: 0;
+        }
+
+        .accent {
+            color: #bb86fc;
+        }
+
+        /* LAYOUT */
+        .main {
+            display: flex;
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 250px;
+            padding: 20px;
+            background-color: #111111;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        /* BOX */
+        .box {
+            background-color: #1a1a1a;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #9b59b6;
+        }
+
+        h2, h3 {
+            color: #9b59b6;
+        }
+
+        p {
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        /* TAG */
+        .tag {
+            display: inline-block;
+            background-color: #9b59b6;
+            color: #ffffff;
+            padding: 5px 10px;
+            margin: 5px 5px 0 0;
+            border-radius: 4px;
+            font-size: 12pt;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* BUTTON */
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            color: #bb86fc;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #111111;
+            color: #ffffff;
+        }
+
+        a {
+            color: #bb86fc;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <div id="myHeader" class="header">
+        <h1><span class="accent">Portfolio</span> Davin Absalom Eka Putra</h1>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="box" id="skills">
+                <h3>Keahlian</h3>
+                <div class="tag">HTML</div>
+                <div class="tag">CSS</div>
+                <div class="tag">JavaScript</div>
+            </div>
+
+            <div class="box" id="sertifikat">
+                <h3>Sertifikat</h3>
+                <p>Dicoding Web Dasar</p>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <div class="box" id="profil">
+                <h2>Tentang Saya</h2>
+                <p>
+                    Saya <strong>Davin Absalom Eka Putra</strong>, mahasiswa Teknik Informatika
+                    yang tertarik pada pengembangan web dan UI/UX. Website ini dibuat
+                    untuk memenuhi tugas <em>DIV Layout</em> dengan memanfaatkan elemen
+                    <code>&lt;div&gt;</code>.
+                </p>
+            </div>
+
+            <div class="grid" id="proyek">
+                <div class="box">
+                    <h3>Proyek 1: Aplikasi To-Do</h3>
+                    <p>Aplikasi sederhana untuk mencatat tugas harian menggunakan DOM dan localStorage.</p>
+                    <a class="btn" href="#">Lihat Detail</a>
+                </div>
+
+                <div class="box">
+                    <h3>Proyek 2: Landing Page</h3>
+                    <p>Landing page responsif dengan layout berbasis DIV dan CSS.</p>
+                    <a class="btn" href="#">Lihat Detail</a>
+                </div>
+
+                <div class="box">
+                    <h3>Proyek 3: Dashboard</h3>
+                    <p>Dashboard statis untuk menampilkan ringkasan data.</p>
+                    <a class="btn" href="#">Lihat Detail</a>
+                </div>
+            </div>
+
+            <div class="box contact" id="kontak">
+                <h3>Kontak</h3>
+                <p>Email: <a href="mailto:davinabsalom2810@gmail.com">davinabsalom2810@gmail.com</a></p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2025 Portfolio Davin Absalom Eka Putra
+    </div>
+
+</div>
+</body>
+</html>

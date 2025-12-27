@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davin Absalom</title>
+
+  <!-- CSS & Icon -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+</head>
+
+<body>
+  <!-- Background Animasi -->
+  <div id="stars"></div>
+  <div id="stars2"></div>
+  <div id="stars3"></div>
+
+  <!-- HEADER -->
+  <header id="main-header" class="hidden fade">
+    <h1>Davin Absalom</h1>
+    <p>Welcome to my personal website</p>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#profile">Profile</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#kontak">Kontak</a>
+      <a href="#about">About</a>
+      <a href="tugas.html">Tugas</a>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="home-section">
+    <div class="intro">
+      <img src="images/profile.jpg" alt="Foto Profil" class="profile-pic">
+      <h2>Hai, saya <span>Davin Absalom</span></h2>
+      <p>Bekerja di bidang Akuntansi Pajak & memiliki bisnis kecil.</p>
+      <button id="enter-btn">Lihat Selengkapnya</button>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="hidden fade">
+    <!-- Profile -->
+    <section id="profile" class="reveal">
+      <h2>Profile</h2>
+      <p>Saya Davin Absalom Eka Putra.</p>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" class="reveal">
+      <h2>Galeri</h2>
+      <div class="gallery">
+        <img src="images/photo1.jpg" alt="Foto 1">
+        <img src="images/photo2.jpg" alt="Foto 2">
+        <img src="images/photo3.jpg" alt="Foto 3">
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="reveal">
+      <h2>Kontak Saya</h2>
+      <p>Terhubung dengan saya melalui platform berikut:</p>
+
+      <div class="contact-grid">
+        <a href="mailto:davinabsalom28@gmail.com" class="contact-card gmail">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Email</span>
+          <p>davinabsalom28@gmail.com</p>
+        </a>
+
+        <a href="https://wa.me/6289652500537" target="_blank" class="contact-card whatsapp">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>WhatsApp</span>
+          <p>0896-5250-0537</p>
+        </a>
+
+        <a href="tel:+6289652500537" class="contact-card phone">
+          <i class="fa-solid fa-phone"></i>
+          <span>Telepon</span>
+          <p>+62 896 5250 0537</p>
+        </a>
+
+        <a href="https://instagram.com/davin.absalom" target="_blank" class="contact-card instagram">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram</span>
+          <p>@davin.absalom</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="reveal">
+      <h2>About</h2>
+      <p>Halo! Saya mahasiswa Universitas Pamulang (UNPAM) angkatan 2023, jurusan Teknik Informatika.
+Saya memiliki ketertarikan yang kuat terhadap dunia teknologi, sistem informasi, dan pengembangan digital — karena saya percaya, teknologi bukan hanya alat, tapi juga jembatan untuk menciptakan solusi nyata dalam kehidupan sehari-hari.
+Selain berkuliah, saya juga bekerja di bidang akuntansi pajak, di mana saya banyak belajar tentang ketelitian, tanggung jawab, dan manajemen keuangan. Bidang ini mengasah kemampuan saya dalam berpikir logis dan sistematis — kemampuan yang sangat berguna ketika saya beralih ke dunia teknologi dan pemrograman.
+Namun perjalanan saya tidak berhenti di sana.
+Saya dan keluarga juga membangun usaha kecil yang kami kelola bersama. Dari situ, saya belajar arti komitmen, kerja sama, dan pentingnya konsistensi dalam mengembangkan bisnis, sekecil apa pun langkahnya.Website ini dibuat sebagai latihan membangun personal website sederhana menggunakan HTML dan CSS dengan sentuhan UI/UX modern.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Davin Absalom. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- SCRIPT -->
+  <script>
+    const enterBtn = document.getElementById('enter-btn');
+    const mainContent = document.getElementById('main-content');
+    const header = document.getElementById('main-header');
+
+    enterBtn.addEventListener('click', () => {
+      enterBtn.classList.add('fade-out');
+      setTimeout(() => {
+        document.querySelector('.home-section').style.display = 'none';
+        mainContent.classList.remove('hidden');
+        header.classList.remove('hidden');
+        mainContent.classList.add('fade-in');
+        header.classList.add('fade-in');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 800);
+    });
+  </script>
+</body>
+</html>

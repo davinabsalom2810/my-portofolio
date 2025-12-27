@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Function: Kalkulator & Persegi Panjang</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 30px;
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        h2 {
+            color: #9b59b6;
+        }
+
+        .menu-box, .container {
+            width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #0f0f0f;
+            border: 1px solid #444;
+        }
+
+        input, select {
+            padding: 8px;
+            font-size: 16px;
+            background-color: #111;
+            color: #ffffff;
+            border: 1px solid #555;
+        }
+
+        button {
+            padding: 8px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #9b59b6;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #b276d2;
+        }
+
+        #hasil {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #bb86fc;
+        }
+
+        #hasilTambahan {
+            margin-top: 20px;
+            font-size: 16px;
+            white-space: pre-line;
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body onload="tampilMenu()">
+
+<!-- MENU -->
+<div class="menu-box">
+    <h2>Menu Pilihan</h2>
+    <p>
+        [1] Menghitung Kalkulator<br>
+        [2] Menghitung Luas Persegi Panjang
+    </p>
+    <button onclick="tampilMenu()">Pilih Menu</button>
+</div>
+
+<!-- KALKULATOR -->
+<div class="container">
+    <h2>Kalkulator</h2>
+
+    <form onsubmit="hitung(); return false;">
+        <input type="number" id="nilai1" required>
+
+        <select id="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+
+        <input type="number" id="nilai2" required>
+        <br><br>
+        <button type="submit">Hitung</button>
+    </form>
+
+    <div id="hasil"></div>
+    <div id="hasilTambahan"></div>
+</div>
+
+<script>
+    function tampilMenu() {
+        var pilihan = prompt(
+            "Menu Pilihan:\n" +
+            "[1] Menghitung Kalkulator\n" +
+            "[2] Menghitung Luas Persegi Panjang\n\n" +
+            "Pilihan Anda:"
+        );
+
+        if (pilihan === "1") {
+            alert("Gunakan form KALKULATOR di bawah.");
+        } 
+        else if (pilihan === "2") {
+            hitungPersegiPanjang();
+        } 
+        else if (pilihan !== null) {
+            alert("Pilihan tidak valid!");
+        }
+    }
+
+    // ===== KALKULATOR =====
+    function hitung() {
+        let n1 = parseFloat(document.getElementById("nilai1").value);
+        let n2 = parseFloat(document.getElementById("nilai2").value);
+        let op = document.getElementById("operator").value;
+        let hasil = 0;
+
+        switch (op) {
+            case '+': hasil = n1 + n2; break;
+            case '-': hasil = n1 - n2; break;
+            case '*': hasil = n1 * n2; break;
+            case '/':
+                if (n2 === 0) {
+                    alert("Tidak bisa dibagi 0!");
+                    return;
+                }
+                hasil = n1 / n2;
+                break;
+        }
+
+        document.getElementById("hasil").innerHTML = "Hasil Kalkulator = " + hasil;
+        document.getElementById("hasilTambahan").innerHTML = "";
+    }
+
+    // ===== PERSEGI PANJANG =====
+    function hitungPersegiPanjang() {
+        var p = parseFloat(prompt("Masukkan panjang:", ""));
+        var l = parseFloat(prompt("Masukkan lebar:", ""));
+
+        if (isNaN(p) || isNaN(l)) {
+            alert("Input harus berupa angka!");
+            return;
+        }
+
+        var luas = p * l;
+
+        document.getElementById("hasil").innerHTML = "";
+        document.getElementById("hasilTambahan").innerHTML =
+            "Perhitungan Persegi Panjang\n" +
+            "Panjang = " + p + "\n" +
+            "Lebar   = " + l + "\n" +
+            "Luas    = p × l = " + luas;
+    }
+</script>
+
+</body>
+</html>

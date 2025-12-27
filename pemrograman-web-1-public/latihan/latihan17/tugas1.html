@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Deret Bilangan</title>
+
+    <style>
+        body {
+            background-color: #000000; /* hitam */
+            color: #ffffff;            /* putih */
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            color: #9b59b6; /* ungu */
+        }
+
+        .hasil {
+            margin-top: 15px;
+            font-size: 14pt;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Deret Bilangan</h1>
+
+    <div class="hasil" id="output"></div>
+</div>
+
+<script>
+    var awal = parseInt(prompt("Masukkan nilai awal:", ""));
+    var akhir = parseInt(prompt("Masukkan nilai akhir:", ""));
+
+    var deret = "";
+    var jumlahBilangan = 0;
+    var totalNilai = 0;
+
+    for (var i = awal; i <= akhir; i++) {
+        if (i % 2 === 0 && i % 3 === 0) {
+            deret += i + " ";
+            jumlahBilangan++;
+            totalNilai += i;
+        }
+    }
+
+    document.getElementById("output").innerHTML = `
+        Nilai Awal : ${awal}<br>
+        Nilai Akhir : ${akhir}<br>
+        Deret yang tampil : ${deret}<br>
+        Jumlah deret bilangan : ${jumlahBilangan} bilangan<br>
+        Jumlah nilai bilangan tersebut : ${totalNilai}
+    `;
+</script>
+
+</body>
+</html>

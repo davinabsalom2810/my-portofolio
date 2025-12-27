@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Perbedaan Class dan ID</title>
+
+    <style>
+        body {
+            background-color: #000000; /* hitam */
+            color: #bb86fc;           /* ungu */
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        /* Style elemen dengan id "myHeader" */
+        #myHeader {
+            background-color: #1a1a1a;
+            color: #9b59b6; /* ungu tua */
+            padding: 40px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        /* Style semua elemen dengan class "city" */
+        .city {
+            background-color: #2c2c2c;
+            color: #bb86fc; /* ungu */
+            padding: 12px;
+            margin-top: 20px;
+            border-left: 6px solid #9b59b6;
+        }
+
+        p {
+            color: #ffffff; /* putih agar jelas */
+            line-height: 1.6;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Perbedaan Class dan ID</h2>
+    <p>
+        Pada HTML, sebuah <strong>id</strong> hanya boleh digunakan
+        satu kali pada satu elemen, sedangkan <strong>class</strong>
+        dapat digunakan pada banyak elemen sekaligus.
+    </p>
+
+    <!-- Elemen unik menggunakan ID -->
+    <h1 id="myHeader">My Cities</h1>
+
+    <!-- Elemen jamak menggunakan Class -->
+    <h2 class="city">Singapore</h2>
+    <p>Singapore adalah negara kota modern dan pusat keuangan Asia.</p>
+
+    <h2 class="city">Malaysia</h2>
+    <p>Malaysia adalah negara di Asia Tenggara yang terkenal dengan
+       keberagaman budaya dan kemajuan ekonominya.</p>
+
+    <h2 class="city">Canada</h2>
+    <p>Canada adalah negara di Amerika Utara yang dikenal dengan
+       keindahan alam dan kualitas hidup yang tinggi.</p>
+
+</body>
+</html>
